@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار الدرس الرابع | أساسيات JavaScript</title>
+  <meta name="description" content="اختبار تفاعلي عن JavaScript - Variables, Arrays, Loops, HOF, Objects - كورس بوابة التقنية">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================== */
+    /*        CSS Variables           */
+    /* ============================== */
+    :root {
+      --brand-1: #078D84;
+      --brand-2: #067069;
+      --brand-3: #08a89e;
+      --brand-next: #0bc4b8;
+      --bg-gradient: radial-gradient(circle at top right, #ffffff 0%, #f0f4f8 50%, #e1e8ed 100%);
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(0, 0, 0, 0.06);
+      --glass-blur: blur(16px);
+      --text-primary: #1a1a2e;
+      --text-secondary: #555;
+      --text-muted: #888;
+      --code-bg: #1e1e2e;
+      --correct-color: #27c93f;
+      --wrong-color: #ff5f56;
+      --warning-color: #ffbd2e;
+      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      --card-hover-shadow: 0 12px 40px rgba(7, 141, 132, 0.15);
+      --font-main: 'Tajawal', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    .dark {
+      --bg-gradient: radial-gradient(circle at top right, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #e8e8e8;
+      --text-secondary: #b0b0b0;
+      --text-muted: #777;
+      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --card-hover-shadow: 0 12px 40px rgba(7, 141, 132, 0.25);
+    }
+
+    /* ============================== */
+    /*        Reset & Base            */
+    /* ============================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.4s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--brand-1);
+      color: #fff;
+    }
+
+    /* ============================== */
+    /*        Navbar                  */
+    /* ============================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-next));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(7, 141, 132, 0.3);
+    }
+
+    .navbar-title {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-primary);
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--brand-1);
+      transform: scale(1.05);
+    }
+
+    /* ============================== */
+    /*        Main Container          */
+    /* ============================== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* ============================== */
+    /*        Welcome Screen          */
+    /* ============================== */
+    .welcome-screen {
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .welcome-icon {
+      font-size: 80px;
+      margin-bottom: 24px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .welcome-screen h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-next));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-screen .subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .welcome-stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px 28px;
+      min-width: 140px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-1);
+    }
+
+    .stat-card .stat-number {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand-1);
+    }
+
+    .stat-card .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 48px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-3));
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 24px rgba(7, 141, 132, 0.3);
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(7, 141, 132, 0.4);
+    }
+
+    .start-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================== */
+    /*        Quiz Header Area        */
+    /* ============================== */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .question-counter {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .question-counter span {
+      color: var(--brand-1);
+      font-weight: 800;
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff6b35, #f7c948);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+      animation: pulse 1.5s ease-in-out infinite;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .streak-badge.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .timer-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--brand-1);
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .timer-wrapper.danger {
+      color: var(--wrong-color);
+      border-color: rgba(255, 95, 86, 0.3);
+      animation: shake 0.5s ease-in-out;
+    }
+
+    .timer-icon {
+      font-size: 18px;
+    }
+
+    /* ============================== */
+    /*        Progress Bar            */
+    /* ============================== */
+    .progress-container {
+      margin-bottom: 28px;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-1), var(--brand-next));
+      border-radius: 50px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    /* ============================== */
+    /*        Question Card           */
+    /* ============================== */
+    .question-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+      animation: fadeInUp 0.5s ease-out;
+      margin-bottom: 24px;
+    }
+
+    .question-topic {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: rgba(7, 141, 132, 0.1);
+      color: var(--brand-1);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .dark .question-topic {
+      background: rgba(7, 141, 132, 0.2);
+    }
+
+    .question-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.7;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .hint-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border: 1.5px dashed var(--warning-color);
+      border-radius: 50px;
+      background: rgba(255, 189, 46, 0.06);
+      color: var(--warning-color);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: 16px;
+    }
+
+    .dark .hint-toggle-btn {
+      background: rgba(255, 189, 46, 0.08);
+    }
+
+    .hint-toggle-btn:hover {
+      background: rgba(255, 189, 46, 0.14);
+      border-color: var(--warning-color);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255, 189, 46, 0.15);
+    }
+
+    .hint-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hint-toggle-btn .hint-icon {
+      font-size: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .hint-toggle-btn.used {
+      opacity: 0.5;
+      pointer-events: none;
+      border-style: solid;
+    }
+
+    .question-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(255, 189, 46, 0.06);
+      border: 1px solid rgba(255, 189, 46, 0.15);
+      overflow: hidden;
+      animation: hintReveal 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark .question-hint {
+      background: rgba(255, 189, 46, 0.08);
+    }
+
+    @keyframes hintReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+        max-height: 0;
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 100px;
+      }
+    }
+
+    /* Code snippet inside question */
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      padding-top: 40px;
+      margin: 16px 0 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-block::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ff5f56;
+      box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f;
+    }
+
+    .code-block code {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: #cdd6f4;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+
+    .code-block .keyword { color: #cba6f7; }
+    .code-block .property { color: #89b4fa; }
+    .code-block .value { color: #a6e3a1; }
+    .code-block .selector { color: #f9e2af; }
+    .code-block .comment { color: #6c7086; font-style: italic; }
+    .code-block .punctuation { color: #bac2de; }
+
+    /* ============================== */
+    /*        Answer Options          */
+    /* ============================== */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 2px solid var(--glass-border);
+      border-radius: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: right;
+      font-family: var(--font-main);
+      font-size: 16px;
+      color: var(--text-primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(7, 141, 132, 0.06));
+      transition: width 0.3s ease;
+    }
+
+    .option-btn:hover:not(.disabled) {
+      border-color: var(--brand-1);
+      transform: translateX(-4px);
+      box-shadow: 0 4px 16px rgba(7, 141, 132, 0.1);
+    }
+
+    .option-btn:hover:not(.disabled)::before {
+      width: 100%;
+    }
+
+    .option-btn:active:not(.disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-letter {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      background: rgba(7, 141, 132, 0.1);
+      color: var(--brand-1);
+      transition: all 0.3s ease;
+    }
+
+    .option-btn:hover:not(.disabled) .option-letter {
+      background: var(--brand-1);
+      color: white;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct-color);
+      background: rgba(39, 201, 63, 0.08);
+      animation: correctPop 0.4s ease-out;
+    }
+
+    .dark .option-btn.correct {
+      background: rgba(39, 201, 63, 0.12);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct-color);
+      color: white;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong-color);
+      background: rgba(255, 95, 86, 0.08);
+      animation: wrongShake 0.5s ease-out;
+    }
+
+    .dark .option-btn.wrong {
+      background: rgba(255, 95, 86, 0.12);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong-color);
+      color: white;
+    }
+
+    .option-btn.disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .option-btn.correct.disabled,
+    .option-btn.wrong.disabled {
+      opacity: 1;
+    }
+
+    /* ============================== */
+    /*        Explanation             */
+    /* ============================== */
+    .explanation {
+      margin-top: 20px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: rgba(7, 141, 132, 0.06);
+      border: 1px solid rgba(7, 141, 132, 0.15);
+      animation: fadeInUp 0.4s ease-out;
+      line-height: 1.8;
+    }
+
+    .dark .explanation {
+      background: rgba(7, 141, 132, 0.1);
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      color: var(--brand-1);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+    }
+
+    .explanation-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .explanation-text code {
+      background: rgba(7, 141, 132, 0.12);
+      color: var(--brand-1);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    /* ============================== */
+    /*        Next Button             */
+    /* ============================== */
+    .next-btn-wrapper {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 20px;
+    }
+
+    .next-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 32px;
+      border: 2px solid var(--brand-1);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--brand-1);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .next-btn:hover {
+      background: var(--brand-1);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(7, 141, 132, 0.3);
+    }
+
+    /* ============================== */
+    /*        Results Screen          */
+    /* ============================== */
+    .results-screen {
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .results-emoji {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .results-screen h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-next));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .results-message {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .result-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 24px 16px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .result-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-1);
+    }
+
+    .result-card .result-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--brand-1);
+    }
+
+    .result-card .result-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .result-card.correct-card .result-value { color: var(--correct-color); }
+    .result-card.wrong-card .result-value { color: var(--wrong-color); }
+    .result-card.time-card .result-value { color: var(--warning-color); }
+
+    /* Score Circle */
+    .score-circle-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .score-circle {
+      position: relative;
+      width: 180px;
+      height: 180px;
+    }
+
+    .score-circle svg {
+      transform: rotate(-90deg);
+    }
+
+    .score-circle-bg {
+      fill: none;
+      stroke: var(--glass-border);
+      stroke-width: 8;
+    }
+
+    .score-circle-fill {
+      fill: none;
+      stroke: var(--brand-1);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 502;
+      stroke-dashoffset: 502;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .score-circle-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .score-percentage {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--brand-1);
+    }
+
+    .score-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Review Section */
+    .review-section {
+      margin-top: 40px;
+      text-align: right;
+    }
+
+    .review-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .review-item {
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      border-right: 4px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .review-item.review-correct {
+      border-right-color: var(--correct-color);
+    }
+
+    .review-item.review-wrong {
+      border-right-color: var(--wrong-color);
+    }
+
+    .review-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .review-q-num {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .review-status {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .review-status.status-correct {
+      background: rgba(39, 201, 63, 0.1);
+      color: var(--correct-color);
+    }
+
+    .review-status.status-wrong {
+      background: rgba(255, 95, 86, 0.1);
+      color: var(--wrong-color);
+    }
+
+    .review-question {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .review-answer {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-3));
+      color: white;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 24px rgba(7, 141, 132, 0.3);
+      margin-top: 8px;
+    }
+
+    .retry-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(7, 141, 132, 0.4);
+    }
+
+    /* ============================== */
+    /*        Confetti Canvas         */
+    /* ============================== */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ============================== */
+    /*        Animations              */
+    /* ============================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes correctPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-6px); }
+      30% { transform: translateX(6px); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; max-height: 0; }
+      to { opacity: 1; max-height: 300px; }
+    }
+
+    /* ============================== */
+    /*        Responsive              */
+    /* ============================== */
+    @media (max-width: 640px) {
+      .navbar { padding: 12px 16px; }
+      .navbar-title { font-size: 15px; }
+      .container { padding: 20px 14px 60px; }
+      .welcome-screen h1 { font-size: 26px; }
+      .welcome-icon { font-size: 60px; }
+      .question-card { padding: 20px 16px; border-radius: 16px; }
+      .question-text { font-size: 17px; }
+      .option-btn { padding: 14px 16px; font-size: 15px; }
+      .option-letter { width: 34px; height: 34px; min-width: 34px; font-size: 14px; }
+      .stat-card { min-width: 110px; padding: 14px 18px; }
+      .stat-card .stat-number { font-size: 22px; }
+      .quiz-header { gap: 8px; }
+      .timer-wrapper { padding: 6px 12px; font-size: 14px; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+      .score-circle { width: 140px; height: 140px; }
+      .score-percentage { font-size: 32px; }
+    }
+
+    /* ============================== */
+    /*        Utility                 */
+    /* ============================== */
+    .hidden { display: none !important; }
+
+    .fade-enter {
+      animation: fadeInUp 0.5s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-logo">TG</div>
+      <div class="navbar-title">بوابة التقنية — اختبار الدرس الرابع</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع" title="الوضع الليلي / النهاري">🌙</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ========== Welcome Screen ========== -->
+    <section class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-icon">🎨</div>
+      <h1>اختبار JavaScript (المحرك)</h1>
+      <p class="subtitle">
+        الدرس الرابع: المحرك المنطقي وأساسيات الكود (Variables, Arrays, Loops, HOF & Objects)
+        <br>اختبر فهمك للأساسيات قبل ما تكمل 🚀
+      </p>
+      <div class="welcome-stats">
+        <div class="stat-card">
+          <div class="stat-number" id="totalQuestionsCount">20</div>
+          <div class="stat-label">سؤال</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">30<span style="font-size:16px">ث</span></div>
+          <div class="stat-label">لكل سؤال</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">MCQ</div>
+          <div class="stat-label">نوع الأسئلة</div>
+        </div>
+      </div>
+      <button class="start-btn" id="startBtn" onclick="startQuiz()">
+        يلا نبدأ 🚀
+      </button>
+    </section>
+
+    <!-- ========== Quiz Screen ========== -->
+    <section class="quiz-screen hidden" id="quizScreen">
+      <!-- Header -->
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <div class="question-counter">
+            السؤال <span id="currentQ">1</span> من <span id="totalQ">20</span>
+          </div>
+          <div class="streak-badge" id="streakBadge">
+            🔥 <span id="streakCount">0</span> متتالية
+          </div>
+        </div>
+        <div class="timer-wrapper" id="timerWrapper">
+          <span class="timer-icon">⏱️</span>
+          <span id="timerDisplay">30</span>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-container">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="questionCard">
+        <div class="question-topic" id="questionTopic">📦 Box Model</div>
+        <h2 class="question-text" id="questionText">ما هي الخاصية التي تجعل الـ Padding لا يزيد من الحجم الإجمالي?</h2>
+        <button class="hint-toggle-btn" id="hintToggleBtn" onclick="revealHint()">
+          <span class="hint-icon">💡</span>
+          محتاج مساعدة؟
+        </button>
+        <div class="question-hint hidden" id="questionHint">
+          💡 <span>فكر في الإعداد الشامل الذي نضعه في بداية كل مشروع</span>
+        </div>
+        <div id="codeBlockContainer"></div>
+        <div class="options-grid" id="optionsGrid">
+          <!-- Options dynamically generated -->
+        </div>
+        <div id="explanationContainer"></div>
+        <div class="next-btn-wrapper hidden" id="nextBtnWrapper">
+          <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            السؤال التالي ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Results Screen ========== -->
+    <section class="results-screen hidden" id="resultsScreen">
+      <div class="results-emoji" id="resultsEmoji">🏆</div>
+      <h2 id="resultsTitle">أحسنت يا بطل!</h2>
+      <p class="results-message" id="resultsMessage">أداء ممتاز! خلصت الاختبار بنجاح</p>
+
+      <!-- Score Circle -->
+      <div class="score-circle-wrapper">
+        <div class="score-circle">
+          <svg width="180" height="180" viewBox="0 0 180 180">
+            <circle class="score-circle-bg" cx="90" cy="90" r="80"/>
+            <circle class="score-circle-fill" id="scoreCircleFill" cx="90" cy="90" r="80"/>
+          </svg>
+          <div class="score-circle-text">
+            <div class="score-percentage" id="scorePercentage">0%</div>
+            <div class="score-label">النتيجة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="results-grid">
+        <div class="result-card correct-card">
+          <div class="result-value" id="correctCount">0</div>
+          <div class="result-label">إجابة صحيحة ✅</div>
+        </div>
+        <div class="result-card wrong-card">
+          <div class="result-value" id="wrongCount">0</div>
+          <div class="result-label">إجابة خاطئة ❌</div>
+        </div>
+        <div class="result-card time-card">
+          <div class="result-value" id="avgTime">0<span style="font-size:16px">ث</span></div>
+          <div class="result-label">متوسط الوقت ⏱️</div>
+        </div>
+        <div class="result-card">
+          <div class="result-value" id="maxStreak">0</div>
+          <div class="result-label">أفضل سلسلة 🔥</div>
+        </div>
+      </div>
+
+      <!-- Review -->
+      <div class="review-section" id="reviewSection"></div>
+
+      <button class="retry-btn" onclick="restartQuiz()">
+        أعد المحاولة 🔄
+      </button>
+    </section>
+  </main>
+
+  <script>
+    // ============================== //
+    //       Questions Bank           //
+    // ============================== //
+    const allQuestions = [
+      // 1-3 Basics
+      {
+        topic: "🧠 Basics & Data Types",
+        question: "ما هو الأمر المستخدم لطباعة المصفوفات أو الكائنات في شكل جدول مرتب داخل הـ Console؟",
+        options: [
+          "console.log()",
+          "console.error()",
+          "console.table()",
+          "console.grid()"
+        ],
+        correct: 2,
+        hint: "الكلمة تعني (جدول)",
+        explanation: "أمر <code>console.table()</code> يقوم بأخذ المصفوفة أو الكائن وعرضه داخل الـ Console على شكل جدول يسهل قراءته."
+      },
+      {
+        topic: "🧠 Basics & Data Types",
+        question: "أي من الكلمات التالية تحجز متغيراً قابلاً لإعادة التعيين والتعديل لاحقاً؟",
+        options: [
+          "const",
+          "let",
+          "var",
+          "static"
+        ],
+        correct: 1,
+        hint: "كلمة معاصرة للـ ES6 تعني السماح",
+        explanation: "نستخدم <code>let</code> لتعريف متغير سيتغير لاحقاً (مثل العمر)، بينما <code>const</code> للثوابت المنيعة."
+      },
+      {
+        topic: "🧠 Basics & Data Types",
+        question: "ما العلامة المستخدمة في הـ Template Literals لدمج المتغيرات داخل النص بسلاسة دون علامات (+)؟",
+        code: "const txt = `Age: ${age}`",
+        options: [
+          "علامات التنصيص المزدوجة \" \"",
+          "في سياق النص العادي ' '",
+          "الأقواس المعقوفة { }",
+          "علامة הـ Backticks ` `"
+        ],
+        correct: 3,
+        hint: "توجد فوق زر الـ Tab في الكيبورد",
+        explanation: "הـ <code>Backticks (\` \`)</code> تسمح بكتابة نصوص معقدة متضمنة سطور جديدة ومتغيرات محقونة بإستخدام הـ <code>\${}</code>."
+      },
+      // 4-6 Operators & Math & Strings
+      {
+        topic: "🧮 Operators & Math",
+        question: "ما هو الفرق بين `==` و `===` في הـ JavaScript؟",
+        options: [
+          "אין فرق، هما نفس الشيء",
+          "الأولى دقيقة جداً والثانية سطحية",
+          "الأولى (==) تقارن القيمة רק بصرف النظر، والثانية (===) تقارن القيمة والنوع معاً بصرامة",
+          "הـ === لا تعمل مع النصوص"
+        ],
+        correct: 2,
+        hint: "الأطول هي الأكثر صرامة (Strict)",
+        explanation: "الـ <code>==</code> تنفذ عملية الـ Type Coercion وتجعل 10 تساوي '10'. بينما <code>===</code> صارمة وترفض التساوي إذا إختلف النوع (رقم مقابل نص)."
+      },
+      {
+        topic: "🧮 Operators & Math",
+        question: "أي دالة في كائن הـ Math تقوم بالتقريب للأعلى دائماً؟",
+        code: "Math.???(2.1); // النتيجة 3",
+        options: [
+          "Math.round()",
+          "Math.ceil()",
+          "Math.floor()",
+          "Math.up()"
+        ],
+        correct: 1,
+        hint: "Ceiling تعني السقف",
+        explanation: "הـ <code>Math.ceil()</code> تقرب أي كسر للأعلى للرقم الصحيح القادم. <code>Math.floor</code> للأرض (الأسفل)، و <code>Math.round</code> تقريب عادي."
+      },
+      {
+        topic: "🔤 String Methods",
+        question: "أي دالة تحول النص المستمر إلى مصفوفة (Array) بناءً على فاصل معين؟",
+        code: "const title = 'A B C';\nlet arr = title.???(' '); // ['A', 'B', 'C']",
+        options: [
+          "slice()",
+          "split()",
+          "includes()",
+          "join()"
+        ],
+        correct: 1,
+        hint: "الكلمة تعني 분리 (يفلق أو يقسم)",
+        explanation: "دالة <code>split()</code> تقسم النص وتحوله لمصفوفة عند إيجاد الفاصل المحدد، على عكس <code>join()</code> التي تجمع المصفوفة في نص."
+      },
+      // 7-8 Control Flow 
+      {
+        topic: "🚦 Control Flow",
+        question: "ما هي الصيغة الصحيحة للشرط المختصر الإعجازي (Ternary Operator)؟",
+        options: [
+          "(Condition) : (if True) ? (if False)",
+          "(Condition) ? (if True) : (if False)",
+          "if (Condition) -> (True) else (False)",
+          "(Condition) => (if True) : (if False)"
+        ],
+        correct: 1,
+        hint: "نضع علامة استفهام للتساؤل، ونقطتين للبديل",
+        explanation: "الـ Ternary Operator يبدأ بالشرط، ثم علامة <code>?</code> تعني (إذا نعم نفذ الأول)، ثم نقطتين <code>:</code> تعني (وإلا نفذ الثاني)."
+      },
+      {
+        topic: "🚦 Control Flow",
+        question: "ماذا سيطبع هذا السطر `console.log(0 ?? 50);`؟",
+        options: [
+          "50",
+          "0",
+          "undefined",
+          "error"
+        ],
+        correct: 1,
+        hint: "معامل הـ Nullish (??) يحترم الأصفار كأرقام، ולא يعاملها كـ falsy values مثل (||)",
+        explanation: "معامل הـ <code>??</code> لا يتخطى القيمة إلا في حالتين فقط <code>null</code> أو <code>undefined</code>. الصفر يعامل كرقم شرعي، لذا يطبع 0."
+      },
+      // 9-11 Arrays
+      {
+        topic: "📦 Arrays",
+        question: "كيف نضيف عنصراً جديداً في نهاية المصفوفة (Array) بدلاً من البداية؟",
+        options: [
+          ".shift()",
+          ".unshift()",
+          ".push()",
+          ".pop()"
+        ],
+        correct: 2,
+        hint: "كأنك تدفع (Push) بعنصر في مؤخرة الطابور",
+        explanation: "نضيف للأخير باستخدام <code>.push()</code>، بينما للأول نستخدم <code>.unshift()</code>. وأما الـ <code>.pop()</code> فهي للحذف من الأخير."
+      },
+      {
+        topic: "📦 Arrays",
+        question: "מהו الفهرس (Index) الخاص بالعنصر الأول في أي مصفوفة بالمنطق البرمجي؟",
+        options: [
+          "0",
+          "1",
+          "-1",
+          "first"
+        ],
+        correct: 0,
+        hint: "العد في البرمجة لا يبدأ من 1",
+        explanation: "الفهرسة (Indexing) في لغة הـ JavaScript تبدأ دائماً من <code>0</code>."
+      },
+      {
+        topic: "📦 Arrays",
+        question: "أي من الدوال التالية (لا تدمر) المصفوفة الأصلية بل تستل جزءاً آمناً منها؟",
+        options: [
+          ".splice()",
+          ".slice()",
+          ".sort()",
+          ".reverse()"
+        ],
+        correct: 1,
+        hint: "كما تقطع شريحة من الكعكة وتبقى الكعكة",
+        explanation: "দالة <code>.slice()</code> تقتطع وتنسخ جزءاً وتضعه في مصفوفة جديدة بدون المساس بطول أو ترتيب المصفوفة الأصلية."
+      },
+      // 12 Loops
+      {
+        topic: "🔄 Loops",
+        question: "داخل عجلة الـ Loop، ماذا تفعل الكلمة المحجوزة `continue`؟",
+        options: [
+          "توقف הـ loop تماماً ولا تكمل أبداً",
+          "تتخطى الدورة (اللفّة) الحالية وتكمل الحلقة التي تليها",
+          "لا تفعل شيئاً وتتابع عادياً",
+          "ترجعك لـ Index 0 دائماً"
+        ],
+        correct: 1,
+        hint: "تتخطى اللفة الحالية",
+        explanation: "الكلمة <code>continue</code> بمثابة (تخطّي هذه الخطوة وأكمل)، بينما الكلمة <code>break</code> تحطم العجلة بالكامل وتخرجنا بتاتاً من الـ Loop."
+      },
+      // 13-14 Functions & Arrow
+      {
+        topic: "⚙️ Functions",
+        question: "كيف يمكن جمع عدد غير محدود من المعطيات المرسلة لدالة באמצעות الـ Rest Parameter المخفي؟",
+        options: [
+          "function sum(numbers)",
+          "function sum(&numbers)",
+          "function sum(numbers[])",
+          "function sum(...numbers)"
+        ],
+        correct: 3,
+        hint: "الرامي اللانهائي يستخدم 3 نقاط",
+        explanation: "لإنشاء Rest Parameter نضع 3 نقاط <code>...</code> قبل اسم المتغير في الدالة، ليقوم بحزم כל القيم المرسلة داخل Array واحدة يسهل التلاعب بها."
+      },
+      {
+        topic: "⚙️ Arrow Functions",
+        question: "متى يحدث الإرجاع (return) تلقائياً في دوال הـ Arrow دون كتابة الكلمة؟",
+        options: [
+          "عندما تبدأ الدوال بـ function",
+          "عندما تكون الدالة من سطر واحد ולא تحتوي על أقواس معقوفة {}",
+          "دائماً، بغض النظر عن التركيب",
+          "في حال عدم وضع Arguments"
+        ],
+        correct: 1,
+        hint: "الاختصار المعماري لدالة السهم",
+        explanation: "إذا كانت הـ Arrow function مكتوبة في سطر مفرد دون فتح <code>{}</code> البلوك، فإن الـ JS تقوم بعمل <code>return</code> إرجاع مباشر وصامت للناتج."
+      },
+      // 15-17 HOFs
+      {
+        topic: "💫 Higher Order Functions",
+        question: "أي دالة تقوم بالمرور على الـ Array لتعديل כל العناصر و(إرجاع Array جديدة) بنفس الطول؟",
+        options: [
+          ".forEach()",
+          ".filter()",
+          ".map()",
+          ".reduce()"
+        ],
+        correct: 2,
+        hint: "ترسم خريطة بديلة لكل عنصر",
+        explanation: "دالة الـ <code>.map()</code> تدخل على المصفوفة، تعدل على قيمها الشرطية وتلفظ مصفوفة جديدة بنفس الطول."
+      },
+      {
+        topic: "💫 Higher Order Functions",
+        question: "للحصول على مسطرة جديدة تحتوي פقط على الأرقام הזوجية من مصفوفة، نلجأ إلى؟",
+        options: [
+          ".map()",
+          ".filter()",
+          ".sort()",
+          ".find()"
+        ],
+        correct: 1,
+        hint: "الكلمة تعني (تنقية / تصفية)",
+        explanation: "הـ <code>.filter()</code> تختبر كل عنصر وتلتقط פقط من يتجاوز شرطه كـ True ليحفظ במصفوفة مصفّاة."
+      },
+      {
+        topic: "💫 Higher Order Functions",
+        question: "أي دالة (تعصر) الـ Array لتتحول إلى قيمة نهائية مفردة (مثل مجموع حساب منتجات العربة)؟",
+        options: [
+          ".reduce()",
+          ".compress()",
+          ".slice()",
+          ".concat()"
+        ],
+        correct: 0,
+        hint: "הعصارة",
+        explanation: "דالة הـ <code>.reduce()</code> مصممة لتراكم أو عصر القيم (Accumulate) مع القيم المتتالية لإنتاج נاتيجة رقمية أو نصّية نهائية أحادية."
+      },
+      // 18-20 Objects
+      {
+        topic: "👤 Objects",
+        question: "في הـ Object، عندما נخزن דالة داخل الخاصية الخاصة به (مثل sayHello)، תُسمى حينها؟",
+        options: [
+          "Property (مفتاح / صفة)",
+          "Method (طريقة / دالة الكائن)",
+          "Variable (מתغير)",
+          "Array (مصفوفة)"
+        ],
+        correct: 1,
+        hint: "نظير הـ Function بداخل عالم الكائنات",
+        explanation: "في عالم الـ JS الكينوناتي، الصفات تسمى Properties والأفعال أو الدوال توصف بـ Methods (طرق)."
+      },
+      {
+        topic: "👤 Objects",
+        question: "علام تعود كلمة الـ `this` المعجزة בתוך Object Method (דالة كائن عادية)؟",
+        options: [
+          "على الدالة نفسها حصراً",
+          "على نافذة المتصفح Global window دائما",
+          "على الكائن الأب نفسه الـذي يحتضן الـ Method",
+          "على الـ HTML body"
+        ],
+        correct: 2,
+        hint: "هي كإشارة \"أنا\" بالنسبة للهيكل",
+        explanation: "في الـ Methods الخاصة بالـ Objects، تعود الـ <code>this</code> على الـ Object المالك للدالة للاستعانة بجميع صفاته الإخوة."
+      },
+      {
+        topic: "👤 Objects",
+        question: "متى يكون استخدام الطريقة القوسية (Bracket Notation `user['age']`) إجبارياً بدلاً من النقطة `user.age`؟",
+        options: [
+          "دائماً يفضل הقوسية",
+          "عندما نبحث عن رقم",
+          "عندما يكون اسم المفتاح عبارة עن מتغير ديناميكي، أو يحتوي على مـسافات!",
+          "إطلاقاً، النقطة هي الوحيدة המدعومة"
+        ],
+        correct: 2,
+        hint: "النقطة تنهار أمام المسافات أو الغموض المتغير",
+        explanation: "إذا كان المفتاح فيه مسافة مثل <code>'first name'</code> أو كان عبارة عن متغير ديناميكي יأתי من لوب، فالتأشير بالنقطة سيفشل، ويجب استخدام الـ Bracket Notation <code>[]</code> للوصول للخصائص."
+      }
+    ];
+
+    // ============================== //
+    //       Quiz State               //
+    // ============================== //
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let maxStreak = 0;
+    let answered = false;
+    let timer = null;
+    let timeLeft = 30;
+    let totalTimeUsed = 0;
+    let userAnswers = [];
+    const TIME_PER_QUESTION = 30;
+    const TOTAL_QUESTIONS = 20;
+
+    // ============================== //
+    //       Utility Functions        //
+    // ============================== //
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function $(id) { return document.getElementById(id); }
+
+    // ============================== //
+    //       Theme Toggle             //
+    // ============================== //
+    const themeToggle = $('themeToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (prefersDark) {
+      document.body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // ============================== //
+    //       Quiz Control             //
+    // ============================== //
+    function startQuiz() {
+      questions = shuffle(allQuestions).slice(0, TOTAL_QUESTIONS);
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      maxStreak = 0;
+      totalTimeUsed = 0;
+      userAnswers = [];
+
+      $('totalQ').textContent = questions.length;
+      $('totalQuestionsCount').textContent = questions.length;
+      $('welcomeScreen').classList.add('hidden');
+      $('resultsScreen').classList.add('hidden');
+      $('quizScreen').classList.remove('hidden');
+      loadQuestion();
+    }
+
+    function revealHint() {
+      $('questionHint').classList.remove('hidden');
+      $('hintToggleBtn').classList.add('used');
+    }
+
+    function loadQuestion() {
+      answered = false;
+      timeLeft = TIME_PER_QUESTION;
+
+      const q = questions[currentIndex];
+      $('currentQ').textContent = currentIndex + 1;
+      $('questionTopic').textContent = q.topic;
+      $('questionText').textContent = q.question;
+      // Hint (hidden by default)
+      $('questionHint').querySelector('span').textContent = q.hint;
+      $('questionHint').classList.add('hidden');
+      $('hintToggleBtn').classList.remove('hidden', 'used');
+      $('hintToggleBtn').style.display = '';
+
+      // Progress
+      const progress = ((currentIndex) / questions.length) * 100;
+      $('progressFill').style.width = progress + '%';
+
+      // Code block
+      const codeContainer = $('codeBlockContainer');
+      if (q.code) {
+        codeContainer.innerHTML = `<div class="code-block"><code>${highlightCSS(q.code)}</code></div>`;
+      } else {
+        codeContainer.innerHTML = '';
+      }
+
+      // Options
+      const optionsGrid = $('optionsGrid');
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      optionsGrid.innerHTML = '';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-letter">${letters[i]}</span>
+          <span class="option-text">${opt}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(i, btn));
+        optionsGrid.appendChild(btn);
+      });
+
+      // Clear explanation
+      $('explanationContainer').innerHTML = '';
+      $('nextBtnWrapper').classList.add('hidden');
+
+      // Timer
+      $('timerDisplay').textContent = timeLeft;
+      $('timerWrapper').classList.remove('danger');
+      startTimer();
+
+      // Streak badge
+      updateStreakBadge();
+
+      // Animate card
+      $('questionCard').classList.remove('fade-enter');
+      void $('questionCard').offsetWidth; // reflow
+      $('questionCard').classList.add('fade-enter');
+    }
+
+    function highlightCSS(code) {
+      return code
+        .replace(/\/\*[\s\S]*?\*\//g, match => `<span class="comment">${match}</span>`)
+        .replace(/([\w-]+)\s*:/g, '<span class="property">$1</span>:')
+        .replace(/:\s*([^;}\n]+)/g, ': <span class="value">$1</span>')
+        .replace(/([.#]?[\w-]+)\s*\{/g, '<span class="selector">$1</span> {')
+        .replace(/[{}();,]/g, '<span class="punctuation">$&</span>');
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        $('timerDisplay').textContent = timeLeft;
+
+        if (timeLeft <= 5) {
+          $('timerWrapper').classList.add('danger');
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function handleTimeout() {
+      if (answered) return;
+      answered = true;
+
+      const q = questions[currentIndex];
+      const allBtns = document.querySelectorAll('.option-btn');
+
+      allBtns.forEach((btn, i) => {
+        btn.classList.add('disabled');
+        if (i === q.correct) btn.classList.add('correct');
+      });
+
+      streak = 0;
+      updateStreakBadge();
+      totalTimeUsed += TIME_PER_QUESTION;
+
+      userAnswers.push({
+        question: q.question,
+        correct: q.options[q.correct],
+        userAnswer: 'انتهى الوقت',
+        isCorrect: false
+      });
+
+      $('hintToggleBtn').classList.add('hidden');
+      showExplanation(q, false);
+      $('nextBtnWrapper').classList.remove('hidden');
+    }
+
+    function handleAnswer(index, btn) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timer);
+
+      const q = questions[currentIndex];
+      const isCorrect = index === q.correct;
+      const allBtns = document.querySelectorAll('.option-btn');
+      const timeUsed = TIME_PER_QUESTION - timeLeft;
+      totalTimeUsed += timeUsed;
+
+      allBtns.forEach((b, i) => {
+        b.classList.add('disabled');
+        if (i === q.correct) b.classList.add('correct');
+      });
+
+      if (isCorrect) {
+        score++;
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+      } else {
+        btn.classList.add('wrong');
+        streak = 0;
+      }
+
+      updateStreakBadge();
+
+      userAnswers.push({
+        question: q.question,
+        correct: q.options[q.correct],
+        userAnswer: q.options[index],
+        isCorrect
+      });
+
+      showExplanation(q, isCorrect);
+      $('hintToggleBtn').classList.add('hidden');
+
+      if (currentIndex === questions.length - 1) {
+        $('nextBtnWrapper').classList.remove('hidden');
+        $('nextBtn').textContent = 'عرض النتيجة 🏆';
+      } else {
+        $('nextBtnWrapper').classList.remove('hidden');
+      }
+    }
+
+    function showExplanation(q, isCorrect) {
+      const icon = isCorrect ? '✅' : '💡';
+      const title = isCorrect ? 'صح! أحسنت 🎉' : 'الإجابة الصحيحة:';
+      $('explanationContainer').innerHTML = `
+        <div class="explanation">
+          <div class="explanation-title">${icon} ${title}</div>
+          <div class="explanation-text">${q.explanation}</div>
+        </div>
+      `;
+    }
+
+    function updateStreakBadge() {
+      const badge = $('streakBadge');
+      if (streak >= 2) {
+        badge.classList.add('visible');
+        $('streakCount').textContent = streak;
+      } else {
+        badge.classList.remove('visible');
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        showResults();
+      } else {
+        $('nextBtn').textContent = 'السؤال التالي ←';
+        loadQuestion();
+      }
+    }
+
+    // ============================== //
+    //       Results Screen           //
+    // ============================== //
+    function showResults() {
+      $('quizScreen').classList.add('hidden');
+      $('resultsScreen').classList.remove('hidden');
+
+      const percentage = Math.round((score / questions.length) * 100);
+      const avgTime = Math.round(totalTimeUsed / questions.length);
+
+      // Score circle animation
+      const circumference = 2 * Math.PI * 80; // r=80
+      const offset = circumference - (percentage / 100) * circumference;
+      setTimeout(() => {
+        $('scoreCircleFill').style.strokeDashoffset = offset;
+      }, 100);
+
+      // Animated counter
+      animateCounter('scorePercentage', 0, percentage, '%');
+      $('correctCount').textContent = score;
+      $('wrongCount').textContent = questions.length - score;
+      $('avgTime').innerHTML = avgTime + '<span style="font-size:16px">ث</span>';
+      $('maxStreak').textContent = maxStreak;
+
+      // Message & Emoji
+      if (percentage >= 90) {
+        $('resultsEmoji').textContent = '🏆';
+        $('resultsTitle').textContent = 'أداء أسطوري! 🔥';
+        $('resultsMessage').textContent = 'مستوى خرافي! أنت جاهز تكمل الكورس بثقة 💪';
+        launchConfetti();
+      } else if (percentage >= 70) {
+        $('resultsEmoji').textContent = '🌟';
+        $('resultsTitle').textContent = 'أحسنت يا بطل!';
+        $('resultsMessage').textContent = 'أداء ممتاز! راجع الأسئلة اللي غلطت فيها وهتكون تمام 👏';
+        launchConfetti();
+      } else if (percentage >= 50) {
+        $('resultsEmoji').textContent = '💪';
+        $('resultsTitle').textContent = 'كويس بس ممكن أحسن!';
+        $('resultsMessage').textContent = 'راجع الدرس الرابع تاني وحاول تحسّن نتيجتك 📚';
+      } else {
+        $('resultsEmoji').textContent = '📖';
+        $('resultsTitle').textContent = 'محتاج مراجعة!';
+        $('resultsMessage').textContent = 'ارجع للدرس الرابع واقراه كويس، وبعدين ارجع حاول تاني 💡';
+      }
+
+      // Build review
+      buildReview();
+    }
+
+    function animateCounter(elementId, start, end, suffix = '') {
+      const el = $(elementId);
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(start + (end - start) * eased);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function buildReview() {
+      const section = $('reviewSection');
+      let html = '<h3 class="review-title">📋 مراجعة الإجابات</h3>';
+
+      userAnswers.forEach((ans, i) => {
+        const statusClass = ans.isCorrect ? 'review-correct' : 'review-wrong';
+        const statusBadge = ans.isCorrect
+          ? '<span class="review-status status-correct">✅ صحيحة</span>'
+          : '<span class="review-status status-wrong">❌ خاطئة</span>';
+
+        html += `
+          <div class="review-item ${statusClass}">
+            <div class="review-item-header">
+              <span class="review-q-num">السؤال ${i + 1}</span>
+              ${statusBadge}
+            </div>
+            <div class="review-question">${ans.question}</div>
+            <div class="review-answer">
+              ${ans.isCorrect
+                ? `إجابتك: <strong style="color: var(--correct-color)">${ans.userAnswer}</strong>`
+                : `إجابتك: <strong style="color: var(--wrong-color)">${ans.userAnswer}</strong> — الصح: <strong style="color: var(--correct-color)">${ans.correct}</strong>`
+              }
+            </div>
+          </div>
+        `;
+      });
+
+      section.innerHTML = html;
+    }
+
+    function restartQuiz() {
+      $('resultsScreen').classList.add('hidden');
+      $('welcomeScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================== //
+    //       Confetti Effect          //
+    // ============================== //
+    function launchConfetti() {
+      const canvas = $('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#078D84', '#08a89e', '#0bc4b8', '#f7c948', '#ff6b35', '#27c93f', '#ff5f56', '#ffbd2e'];
+
+      for (let i = 0; i < 150; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 3 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 8 + 3,
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          shape: Math.random() > 0.5 ? 'rect' : 'circle'
+        });
+      }
+
+      let frame = 0;
+      const maxFrames = 180;
+
+      function animate() {
+        if (frame >= maxFrames) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.rotation += p.rotationSpeed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, 1 - frame / maxFrames);
+
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        });
+
+        frame++;
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // Handle resize for confetti canvas
+    window.addEventListener('resize', () => {
+      const canvas = $('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // Keyboard nav: press number keys for answers
+    document.addEventListener('keydown', (e) => {
+      if (answered) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextQuestion();
+        }
+        return;
+      }
+
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (keyMap.hasOwnProperty(e.key)) {
+        const btns = document.querySelectorAll('.option-btn');
+        if (btns[keyMap[e.key]]) {
+          btns[keyMap[e.key]].click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
